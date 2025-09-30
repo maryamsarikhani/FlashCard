@@ -40,7 +40,7 @@ namespace FlashWise
 
             if (flashCards.Count == 0)
             {
-                MessageBox.Show("هیچ فلش‌کارتی در فایل یافت نشد.", "هشدار", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("هیچ فلش کارتی در فایل یافت نشد.", "هشدار", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -52,7 +52,7 @@ namespace FlashWise
         {
             if (index < 0 || index >= flashCards.Count)
             {
-                MessageBox.Show("فلش‌کارتی برای نمایش وجود ندارد.", "خطا", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("فلش کارتی برای نمایش وجود ندارد.", "خطا", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -61,8 +61,8 @@ namespace FlashWise
             lblType.Text = card.Type;
             lblPronunciation.Text = card.Pronunciation;
 
-            lblExample.Text = lblMeaningFa.Text = lblMeaningEn.Text =
-            lblSynonyms.Text = lblOpposites.Text = lblOtherCases.Text = "";
+            listExample.Text = listMeaningFa.Text = listMeaningEn.Text =
+            listSynonyms.Text = listOpposites.Text = listOtherCases.Text = "";
 
             progressBar.Value = (int)((index + 1) * 100 / flashCards.Count);
         }
@@ -87,12 +87,12 @@ namespace FlashWise
         {
             var card = flashCards[currentIndex];
 
-            lblExample.Text = card.Example;
-            lblMeaningFa.Text = card.MeaningFa;
-            lblMeaningEn.Text = card.MeaningEn;
-            lblSynonyms.Text = card.Synonyms;
-            lblOpposites.Text = card.Opposites;
-            lblOtherCases.Text = card.Other_Cases;
+            listExample.Text = card.Example;
+            listMeaningFa.Text = card.MeaningFa;
+            listMeaningEn.Text = card.MeaningEn;
+            listSynonyms.Text = card.Synonyms;
+            listOpposites.Text = card.Opposites;
+            listOtherCases.Text = card.Other_Cases;
         }
 
         private void btnNext_Click(object sender, EventArgs e)
